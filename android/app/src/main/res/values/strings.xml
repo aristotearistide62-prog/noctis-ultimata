@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NOCTIS</string>
+    <string name="title_activity_main">NOCTIS</string>
+    <string name="package_name">com.noctis.app</string>
+    <string name="custom_url_scheme">com.noctis.app</string>
+</resources>

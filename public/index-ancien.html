@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080914">
+<title>NOCTIS ULTIMATE</title>
+
+<style>
+:root {
+  --bg:#080914;
+  --panel:#111326;
+  --panel2:#171a32;
+  --purple:#9b5cff;
+  --blue:#35c9ff;
+  --text:#f3f2ff;
+  --muted:#9295b4;
+  --border:rgba(160,145,255,.16);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse at 50% 0%,#171337 0%,var(--bg) 55%);
+  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  height:65px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 17px;border-bottom:1px solid var(--border);
+  background:rgba(8,9,20,.88);position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(16px);
+}
+.brand{font-size:21px;font-weight:900;letter-spacing:4px}
+.brand span{color:var(--purple)}
+.status{font-size:11px;color:var(--muted)}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb347;margin-right:6px}
+main{max-width:850px;margin:auto;padding:15px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-size:23px;letter-spacing:5px;margin:5px}
+.hero p{font-size:12px;color:var(--muted)}
+.orb-wrap{
+  height:225px;display:grid;place-items:center;position:relative;
+  margin:4px auto 12px;
+}
+.orb{
+  width:145px;height:145px;border-radius:50%;position:relative;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#b9a2ff,#6742d9 28%,#151b56 65%,#070a1b 100%);
+  box-shadow:0 0 25px #8a48ff88,0 0 65px #533bff66,inset 0 0 25px #c9b4ff88;
+  animation:float 4s ease-in-out infinite,glow 3s ease-in-out infinite alternate;
+}
+.orb:before,.orb:after{
+  content:"";position:absolute;border-radius:50%;inset:-13px;
+  border:1px solid #a77aff88;transform:rotateX(65deg) rotateZ(-20deg);
+  animation:spin 9s linear infinite;
+}
+.orb:after{
+  inset:-24px;border-color:#35c9ff88;
+  transform:rotateX(70deg) rotateZ(40deg);animation:spin2 13s linear infinite;
+}
+.orb b{font-size:64px;font-weight:900;color:white;text-shadow:0 0 20px white,0 0 40px #b18aff}
+.orb-label{position:absolute;bottom:0;font-size:10px;letter-spacing:4px;color:#aaa8d8}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes glow{to{box-shadow:0 0 45px #a45cff,0 0 95px #385cff88,inset 0 0 35px white}}
+@keyframes spin{to{transform:rotateX(65deg) rotateZ(340deg)}}
+@keyframes spin2{to{transform:rotateX(70deg) rotateZ(400deg)}}
+nav{
+  display:flex;gap:7px;overflow-x:auto;padding:10px 0 14px;
+  scrollbar-width:none;
+}
+nav button{
+  flex:0 0 auto;border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);padding:10px 13px;border-radius:12px;font-size:12px;
+}
+nav button.active{background:linear-gradient(120deg,#6135b8,#234a9c);color:white;border-color:#a77aff}
+.panel{
+  background:linear-gradient(145deg,#12152b,#0e1020);
+  border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:13px;
+}
+.panel h2{font-size:16px;margin:0 0 12px}
+.panel p{font-size:12px;color:var(--muted);line-height:1.6}
+.section{display:none}
+.section.active{display:block}
+input,textarea,select{
+  width:100%;background:#090b19;color:white;border:1px solid var(--border);
+  border-radius:12px;padding:13px;font-size:14px;outline:none;margin:6px 0;
+}
+textarea{resize:vertical;min-height:105px}
+button.action{
+  border:0;border-radius:12px;padding:12px 16px;
+  color:white;font-weight:bold;background:linear-gradient(110deg,#8b4de9,#2869c9);
+  margin:5px 4px 5px 0;font-size:13px;
+}
+button.secondary{background:#242744;border:1px solid var(--border)}
+button:disabled{opacity:.5}
+.chatbox{
+  height:330px;overflow:auto;background:#090b19;border:1px solid var(--border);
+  border-radius:13px;padding:12px;margin-bottom:10px;
+}
+.msg{padding:11px 13px;border-radius:13px;margin:8px 0;max-width:92%;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{margin-left:auto;background:#343064}
+.msg.bot{background:#191d36;border:1px solid #34365c}
+.small{font-size:11px;color:var(--muted)}
+.result{padding:12px;background:#0b0d1c;border:1px solid var(--border);border-radius:12px;margin:8px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+iframe{width:100%;height:360px;background:white;border:1px solid var(--border);border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:#171a32;border:1px solid var(--border);border-radius:13px;padding:13px}
+.tile strong{display:block;font-size:13px;margin-bottom:5px}
+.tile span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#666987;font-size:10px;padding:18px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#242744;padding:12px 18px;border-radius:12px;font-size:12px;display:none;z-index:30}
+a{color:#75caff}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">N<span>O</span>CTIS</div>
+  <div class="status"><i id="statusDot"></i><span id="statusText">Connexion...</span></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="orb-wrap">
+    <div class="orb"><b>A</b></div>
+    <div class="orb-label">INTELLIGENCE ARTIFICIELLE</div>
+  </div>
+  <h1>NOCTIS ULTIMATE</h1>
+  <p>Votre assistant intelligent, local et connecté.</p>
+</section>
+
+<nav>
+  <button class="active" data-tab="assistant">Assistant</button>
+  <button data-tab="search">Recherche</button>
+  <button data-tab="website">Sites web</button>
+  <button data-tab="pdf">PDF</button>
+  <button data-tab="code">Programmation</button>
+  <button data-tab="image">Images</button>
+  <button data-tab="agenda">Agenda</button>
+</nav>
+
+<section id="assistant" class="section active">
+  <div class="panel">
+    <h2>Conversation avec NOCTIS</h2>
+    <div class="chatbox" id="chatbox">
+      <div class="msg bot">Bonjour. Je suis NOCTIS. Je peux vous aider dans vos études, vos projets et vos problèmes du quotidien.</div>
+    </div>
+    <textarea id="chatInput" placeholder="Écrivez votre message..."></textarea>
+    <button class="action" onclick="sendChat()">Envoyer</button>
+    <button class="action secondary" onclick="startVoice()">🎙 Parler</button>
+    <button class="action secondary" onclick="stopVoice()">Arrêter le micro</button>
+    <button class="action secondary" onclick="clearChat()">Effacer</button>
+    <label class="small"><input type="checkbox" id="speakReply" style="width:auto"> Lire les réponses à voix haute</label>
+  </div>
+</section>
+
+<section id="search" class="section">
+  <div class="panel">
+    <h2>Recherche Internet</h2>
+    <p>Interrogez votre moteur de recherche NOCTIS.</p>
+    <input id="searchInput" placeholder="Que voulez-vous rechercher ?">
+    <button class="action" onclick="searchWeb()">Rechercher</button>
+    <div id="searchResults"></div>
+  </div>
+</section>
+
+<section id="website" class="section">
+  <div class="panel">
+    <h2>Création de sites web</h2>
+    <p>Décrivez le site que vous souhaitez créer. NOCTIS générera une page HTML à prévisualiser.</p>
+    <textarea id="sitePrompt" placeholder="Exemple : crée un site moderne pour une entreprise de technologie..."></textarea>
+    <button class="action" onclick="createWebsite()">Créer le site</button>
+    <div id="siteResult"></div>
+    <iframe id="sitePreview" sandbox="allow-scripts" title="Aperçu du site" style="display:none"></iframe>
+  </div>
+</section>
+
+<section id="pdf" class="section">
+  <div class="panel">
+    <h2>Création de PDF</h2>
+    <p>Rédigez votre document puis transformez-le en PDF.</p>
+    <textarea id="pdfText" placeholder="Écrivez le contenu de votre document..."></textarea>
+    <button class="action" onclick="createPDF()">Créer mon PDF</button>
+    <div id="pdfResult"></div>
+  </div>
+</section>
+
+<section id="code" class="section">
+  <div class="panel">
+    <h2>Atelier de programmation</h2>
+    <p>Demandez à NOCTIS de vous aider à écrire ou comprendre du code.</p>
+    <textarea id="codePrompt" placeholder="Exemple : crée une application de gestion de tâches en HTML, CSS et JavaScript..."></textarea>
+    <button class="action" onclick="generateCode()">Générer le code</button>
+    <div id="codeResult" class="result">Le code généré apparaîtra ici.</div>
+    <button class="action secondary" onclick="copyCode()">Copier le résultat</button>
+  </div>
+</section>
+
+<section id="image" class="section">
+  <div class="panel">
+    <h2>Création d'images</h2>
+    <p>Le module visuel est prévu dans NOCTIS, mais aucun moteur de génération d'images n'est encore configuré sur le serveur.</p>
+    <div class="result">État : moteur d'images à connecter.</div>
+  </div>
+</section>
+
+<section id="agenda" class="section">
+  <div class="panel">
+    <h2>Mon agenda</h2>
+    <p>Ajoutez des tâches et consultez votre liste sur cet appareil.</p>
+    <input id="taskInput" placeholder="Nom de la tâche">
+    <input id="taskDate" type="datetime-local">
+    <button class="action" onclick="addTask()">Ajouter</button>
+    <div id="taskList"></div>
+    <p class="small">Les tâches sont enregistrées dans le stockage local du navigateur. Ce module ne déclenche pas encore de notifications en arrière-plan.</p>
+  </div>
+</section>
+
+<div class="panel">
+  <h2>État des moteurs</h2>
+  <div class="grid">
+    <div class="tile"><strong>Qwen</strong><span id="qwenStatus">Vérification...</span></div>
+    <div class="tile"><strong>Recherche</strong><span id="searchStatus">Vérification...</span></div>
+  </div>
+</div>
+</main>
+
+<footer>NOCTIS ULTIMATE · Assistant IA hybride</footer>
+<div id="toast"></div>
+
+<script>
+const API = "";
+let history = [];
+let recognition = null;
+
+function toast(message){
+  const t=document.getElementById("toast");
+  t.textContent=message;t.style.display="block";
+  setTimeout(()=>t.style.display="none",2600);
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});
+
+async function checkStatus(){
+  try{
+    const r=await fetch("/api/status");
+    const d=await r.json();
+    document.getElementById("qwenStatus").textContent=d.qwen?"Connecté":"Hors ligne";
+    document.getElementById("searchStatus").textContent=d.search?"Connecté":"Hors ligne";
+    document.getElementById("statusText").textContent=d.qwen?"NOCTIS opérationnel":"Qwen indisponible";
+    document.getElementById("statusDot").style.background=d.qwen?"#48e69b":"#ffb347";
+  }catch(e){
+    document.getElementById("statusText").textContent="Serveur inaccessible";
+  }
+}
+
+function addMessage(text,type){
+  const box=document.getElementById("chatbox");
+  const div=document.createElement("div");
+  div.className="msg "+type;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+async function askNoctis(messages){
+  const r=await fetch("/api/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({messages})
+  });
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Erreur du serveur");
+  return d.reply;
+}
+
+async function sendChat(){
+  const input=document.getElementById("chatInput");
+  const text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  addMessage(text,"user");
+  history.push({role:"user",content:text});
+  try{
+    const reply=await askNoctis([
+      {role:"system",content:"Tu es NOCTIS, un assistant IA utile, honnête et pédagogique. Tu réponds en français sauf demande contraire. Tu aides dans les études, les projets, la programmation et les problèmes quotidiens. Tu ne prétends pas avoir accès à des fonctions qui ne sont pas connectées."},
+      ...history
+    ]);
+    history.push({role:"assistant",content:reply});
+    addMessage(reply,"bot");
+    if(document.getElementById("speakReply").checked)speak(reply);
+  }catch(e){
+    addMessage("Erreur : "+e.message,"bot");
+    toast("Impossible de contacter Qwen");
+  }
+}
+
+function clearChat(){
+  history=[];
+  document.getElementById("chatbox").innerHTML="";
+  addMessage("Conversation effacée. Je suis prêt à vous aider.","bot");
+}
+
+function speak(text){
+  if(!("speechSynthesis" in window)){toast("Lecture vocale non disponible");return;}
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="fr-FR";
+  speechSynthesis.speak(utterance);
+}
+
+function startVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Reconnaissance vocale non prise en charge par ce navigateur");return;}
+  recognition=new SR();
+  recognition.lang="fr-FR";
+  recognition.continuous=false;
+  recognition.onresult=e=>{
+    document.getElementById("chatInput").value=e.results[0][0].transcript;
+  };
+  recognition.onerror=()=>toast("Erreur du microphone");
+  recognition.start();
+  toast("Parlez maintenant...");
+}
+function stopVoice(){if(recognition)recognition.stop();}
+
+async function searchWeb(){
+  const q=document.getElementById("searchInput").value.trim();
+  const out=document.getElementById("searchResults");
+  if(!q)return;
+  out.textContent="Recherche en cours...";
+  try{
+    const r=await fetch("/api/search?q="+encodeURIComponent(q));
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Recherche impossible");
+    out.innerHTML="";
+    const results=d.results||[];
+    if(!results.length){out.textContent="Aucun résultat trouvé.";return;}
+    results.forEach(item=>{
+      const box=document.createElement("div");
+      box.className="result";
+      const title=document.createElement("strong");
+      title.textContent=item.title||item.name||"Résultat";
+      box.appendChild(title);
+      const desc=document.createElement("p");
+      desc.textContent=item.snippet||item.description||"";
+      box.appendChild(desc);
+      if(item.url){
+        const link=document.createElement("a");
+        link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";
+        link.textContent="Ouvrir la source";
+        box.appendChild(link);
+      }
+      out.appendChild(box);
+    });
+  }catch(e){out.textContent="Erreur : "+e.message;}
+}
+
+async function createWebsite(){
+  const prompt=document.getElementById("sitePrompt").value.trim();
+  const result=document.getElementById("siteResult");
+  const frame=document.getElementById("sitePreview");
+  if(!prompt)return;
+  result.textContent="Création du site en cours...";
+  frame.style.display="none";
+  try{
+    const r=await fetch("/api/website",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt})
+    });
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Création impossible");
+    const html=d.html||"";
+    if(!html.trim())throw new Error("Qwen n'a pas généré de HTML.");
+    frame.srcdoc=html;
+    frame.style.display="block";
+    result.textContent="Aperçu généré. Vérifiez le résultat ci-dessous.";
+  }catch(e){result.textContent="Erreur : "+e.message;}
+}
+
+async function createPDF(){
+  const text=document.getElementById("pdfText").value.trim();
+  const out=document.getElementById("pdfResult");
+  if(!text)return;
+  out.textContent="Création du PDF...";
+  try{
+    const r=await fetch("/api/pdf",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text})
+    });
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Erreur PDF");
+    const link=document.createElement("a");
+    link.href=d.url;link.textContent="Ouvrir le PDF";link.target="_blank";
+    out.innerHTML="";
+    out.appendChild(link);
+  }catch(e){out.textContent="Erreur : "+e.message;}
+}
+
+async function generateCode(){
+  const prompt=document.getElementById("codePrompt").value.trim();
+  const out=document.getElementById("codeResult");
+  if(!prompt)return;
+  out.textContent="Génération du code...";
+  try{
+    const reply=await askNoctis([
+      {role:"system",content:"Tu es un développeur expérimenté. Génère du code correct, explique brièvement son usage et précise les fichiers nécessaires. Réponds en français."},
+      {role:"user",content:prompt}
+    ]);
+    out.textContent=reply;
+  }catch(e){out.textContent="Erreur : "+e.message;}
+}
+
+function copyCode(){
+  const text=document.getElementById("codeResult").textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>toast("Résultat copié"));
+  }else{toast("Copie non prise en charge");}
+}
+
+function getTasks(){
+  try{return JSON.parse(localStorage.getItem("noctis_tasks")||"[]");}
+  catch{return [];}
+}
+function saveTasks(tasks){
+  localStorage.setItem("noctis_tasks",JSON.stringify(tasks));
+}
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  list.innerHTML="";
+  getTasks().forEach((task,index)=>{
+    const div=document.createElement("div");
+    div.className="result";
+    const title=document.createElement("strong");
+    title.textContent=task.name;
+    const date=document.createElement("p");
+    date.textContent=task.date||"Sans date";
+    const del=document.createElement("button");
+    del.className="action secondary";
+    del.textContent="Supprimer";
+    del.onclick=()=>{
+      const tasks=getTasks();
+      tasks.splice(index,1);saveTasks(tasks);renderTasks();
+    };
+    div.append(title,date,del);
+    list.appendChild(div);
+  });
+}
+function addTask(){
+  const name=document.getElementById("taskInput").value.trim();
+  const date=document.getElementById("taskDate").value;
+  if(!name)return;
+  const tasks=getTasks();
+  tasks.push({name,date});
+  saveTasks(tasks);
+  document.getElementById("taskInput").value="";
+  renderTasks();
+  toast("Tâche enregistrée");
+}
+
+checkStatus();
+renderTasks();
+setInterval(checkStatus,15000);
+</script>
+</body>
+</html>
