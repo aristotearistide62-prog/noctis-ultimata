@@ -2,7 +2,8 @@ name: Build NOCTIS APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -30,9 +31,9 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Accepter les licences Android
-      run: yes | sdkmanager --licenses
+        run: yes | sdkmanager --licenses
 
-    - name: Installer les composants Android
+      - name: Installer les composants Android
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Synchroniser Capacitor
