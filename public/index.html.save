@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080808">
+<title>NOCTIS — Intelligence artificielle</title>
+
+<style>
+:root{
+ --bg:#080808;
+ --panel:#101010;
+ --gold:#e8b84d;
+ --gold2:#fff0ae;
+ --muted:#898989;
+ --line:rgba(232,184,77,.18);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#f5f0e5;
+ font-family:Arial,Helvetica,sans-serif;
+ height:100dvh;overflow:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;height:100dvh;width:100%}
+
+/* SIDEBAR */
+.sidebar{
+ width:265px;flex-shrink:0;background:#0d0d0d;
+ border-right:1px solid var(--line);
+ display:flex;flex-direction:column;padding:20px 14px;
+ transition:.3s;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:28px}
+.brand-icon{
+ width:42px;height:42px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#fff0ae,#b77c18);
+ color:#17100a;font-weight:900;font-size:22px;
+ box-shadow:0 0 22px #c9953544;
+}
+.brand-name{font-size:20px;font-weight:800;letter-spacing:3px}
+.brand-sub{font-size:10px;color:var(--gold);margin-top:4px}
+.newchat,.navbtn{
+ width:100%;border:1px solid var(--line);
+ background:#151515;color:#eee;border-radius:12px;
+ padding:13px;text-align:left;margin-bottom:9px;
+}
+.newchat{background:linear-gradient(110deg,#d9a63c,#f4d47e);color:#17100a;font-weight:bold}
+.navbtn:hover,.newchat:hover{filter:brightness(1.2)}
+.nav-title{font-size:10px;color:#777;letter-spacing:2px;margin:24px 8px 12px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 7px 5px}
+.creator{font-size:12px;color:#aaa;line-height:1.7}
+.creator strong{color:var(--gold)}
+.local{font-size:10px;color:#79c995;margin-top:9px}
+
+/* MAIN */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{
+ height:62px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;border-bottom:1px solid var(--line);
+ background:#0b0b0b;z-index:5;
+}
+.top-left{display:flex;align-items:center;gap:13px}
+.menu{background:none;border:0;color:var(--gold);font-size:23px}
+.top-title{font-size:14px;letter-spacing:2px;font-weight:bold}
+.status{font-size:11px;color:#80c99b}
+.content{flex:1;overflow-y:auto;padding:20px 15px 150px}
+.welcome{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.welcome h1{font-size:34px;letter-spacing:6px;margin:10px 0}
+.welcome p{color:#aaa;font-size:14px;line-height:1.7;max-width:330px}
+.gold{color:var(--gold)}
+
+/* 3D ORB */
+.orb-wrap{
+ width:240px;height:240px;position:relative;
+ display:grid;place-items:center;margin:0 auto 15px;
+ perspective:900px;
+}
+.orb{
+ width:170px;height:170px;position:relative;border-radius:50%;
+ transform-style:preserve-3d;
+ background:
+ radial-gradient(circle at 30% 22%,#fff9d7 0%,#f8d77b 5%,#dba438 17%,#8c5411 39%,#1a1005 68%,#050505 78%);
+ box-shadow:
+ inset -22px -25px 38px #000,
+ inset 12px 10px 25px #fff5bd88,
+ 0 0 22px #e8b84d66,
+ 0 0 65px #d69b3030;
+ animation:float 5s ease-in-out infinite,rotateOrb 16s linear infinite;
+}
+.orb:before{
+ content:"";position:absolute;inset:8px;border-radius:50%;
+ border:2px solid #ffe7a5aa;
+ box-shadow:inset 0 0 20px #ffda7777,0 0 18px #e8b84d66;
+ transform:translateZ(17px);
+}
+.orb:after{
+ content:"";position:absolute;width:55%;height:25%;
+ top:14%;left:16%;border-radius:50%;
+ background:linear-gradient(180deg,#fff8d7aa,transparent);
+ filter:blur(8px);transform:rotate(-35deg) translateZ(28px);
+}
+.orb-core{
+ position:absolute;inset:0;display:grid;place-items:center;
+ z-index:4;transform:translateZ(35px);
+ font-size:61px;font-weight:900;
+ color:#fff1b9;
+ text-shadow:0 0 9px #fff,0 0 25px #f2c04c,0 0 45px #d89a22;
+}
+.orbit{
+ position:absolute;width:225px;height:82px;border:2px solid #e9bd5c99;
+ border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);
+ box-shadow:0 0 14px #e8b84d55;
+ animation:orbit 7s linear infinite;
+}
+.orbit.two{
+ width:220px;height:95px;transform:rotateX(72deg) rotateZ(65deg);
+ border-color:#fff0b377;animation-direction:reverse;animation-duration:10s;
+}
+.orbit.three{
+ width:195px;height:195px;border:1px solid #d59b3c55;
+ transform:rotateY(70deg);animation:orbit3 12s linear infinite;
+}
+.orb-aura{
+ position:absolute;width:230px;height:230px;border-radius:50%;
+ background:radial-gradient(circle,#dca83a22,transparent 68%);
+ animation:pulse 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-12px) rotateY(16deg)}}
+@keyframes rotateOrb{0%{filter:brightness(1)}50%{filter:brightness(1.2)}100%{filter:brightness(1)}}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(335deg)}}
+@keyframes orbit3{to{transform:rotateY(430deg)}}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.5}}
+.thinking .orb{animation-duration:1.3s,3s;filter:brightness(1.4)}
+.thinking .orbit{animation-duration:1.5s}
+.speaking .orb{animation-duration:.7s,4s}
+.speaking .orb-aura{animation-duration:.6s}
+
+/* CHAT */
+.messages{max-width:850px;margin:auto;display:flex;flex-direction:column;gap:20px}
+.message{display:flex;gap:12px;align-items:flex-start;animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.avatar{
+ width:34px;height:34px;flex-shrink:0;border-radius:50%;
+ display:grid;place-items:center;font-weight:bold;
+ background:linear-gradient(140deg,#f4d47e,#9a641b);color:#160f05;
+}
+.user .avatar{background:#252525;color:#fff}
+.bubble{min-width:0;max-width:100%;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+.message.user .bubble{
+ background:#191919;padding:12px 15px;border-radius:14px;
+ border:1px solid #333;
+}
+.message.assistant .bubble{padding:5px 0}
+.message-actions{display:flex;gap:8px;margin-top:9px}
+.smallbtn{
+ background:#171717;color:#bbb;border:1px solid #333;
+ border-radius:8px;padding:7px 10px;font-size:11px;
+}
+.smallbtn:hover{color:var(--gold);border-color:var(--gold)}
+.typing{color:var(--gold);font-size:13px;animation:pulse 1s infinite}
+
+/* INPUT */
+.composer-area{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:16px 16px 20px;
+ background:linear-gradient(transparent,#080808 18%);
+}
+.composer{max-width:850px;margin:auto}
+.tools{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px}
+.tool{
+ flex-shrink:0;background:#151515;color:#bbb;
+ border:1px solid #303030;border-radius:20px;padding:8px 12px;font-size:11px;
+}
+.tool:hover{border-color:var(--gold);color:var(--gold)}
+.inputbox{
+ display:flex;align-items:flex-end;gap:9px;
+ background:#171717;border:1px solid #49402c;
+ border-radius:18px;padding:10px;
+ box-shadow:0 0 25px #000;
+}
+#prompt{
+ flex:1;min-width:0;max-height:120px;resize:none;
+ background:transparent;border:0;outline:0;color:white;
+ padding:8px;font-size:14px;
+}
+.send{
+ width:42px;height:42px;border:0;border-radius:13px;
+ background:linear-gradient(140deg,#fff0ae,#c48b28);
+ color:#160f05;font-size:19px;font-weight:bold;
+}
+.hint{text-align:center;color:#666;font-size:10px;margin-top:8px}
+
+/* MOBILE */
+@media(max-width:700px){
+ .sidebar{
+ position:absolute;left:-280px;top:0;bottom:0;
+ box-shadow:15px 0 40px #0008;
+ }
+ .sidebar.open{left:0}
+ .orb-wrap{transform:scale(.9);margin-bottom:0}
+ .welcome h1{font-size:28px}
+ .topbar{padding:0 12px}
+ .content{padding:12px 12px 155px}
+ .composer-area{padding:12px 10px 15px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-icon">N</div>
+  <div><div class="brand-name">NOCTIS</div><div class="brand-sub">INTELLIGENCE LOCALE</div></div>
+ </div>
+
+ <button class="newchat" onclick="newChat()">＋ Nouvelle discussion</button>
+
+ <div class="nav-title">ESPACE DE TRAVAIL</div>
+ <button class="navbtn" onclick="runSearch()">⌕ Recherche internet</button>
+ <button class="navbtn" onclick="makePDF()">▤ Créer un PDF</button>
+ <button class="navbtn" onclick="makeWebsite()">⌘ Créer un site web</button>
+ <button class="navbtn" onclick="askCode()">⌨ Programmation</button>
+ <button class="navbtn" onclick="showAbout()">◈ À propos de NOCTIS</button>
+
+ <div class="sidebar-bottom">
+  <div class="creator">Créateur de l'application<br><strong>Otoghe nzé Aristide</strong></div>
+  <div class="local">● Assistant local</div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div class="top-left">
+   <button class="menu" onclick="toggleSidebar()">☰</button>
+   <div class="top-title">NOCTIS <span class="gold">3D</span></div>
+  </div>
+  <div class="status">● Système local</div>
+ </header>
+
+ <section class="content" id="content">
+  <div class="welcome" id="welcome">
+   <div class="orb-wrap" id="orbWrap">
+    <div class="orb-aura"></div>
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="orb"><div class="orb-core">N</div></div>
+   </div>
+   <h1>NOCTIS</h1>
+   <p>Votre assistant intelligent pour apprendre, créer, réfléchir et réaliser vos projets.</p>
+   <div class="gold" style="font-size:11px;letter-spacing:2px;margin-top:12px">CRÉÉ PAR OTOGHE NZÉ ARISTIDE</div>
+  </div>
+  <div class="messages" id="messages"></div>
+ </section>
+
+ <div class="composer-area">
+  <div class="composer">
+   <div class="tools">
+    <button class="tool" onclick="runSearch()">⌕ Recherche</button>
+    <button class="tool" onclick="makePDF()">▤ PDF</button>
+    <button class="tool" onclick="makeWebsite()">⌘ Site web</button>
+    <button class="tool" onclick="askCode()">⌨ Code</button>
+    <button class="tool" onclick="toggleVoice()">◖ Lecture vocale</button>
+   </div>
+   <div class="inputbox">
+    <textarea id="prompt" rows="1" placeholder="Écrivez votre message à NOCTIS..."></textarea>
+    <button class="send" onclick="sendMessage()">➤</button>
+   </div>
+   <div class="hint">NOCTIS peut faire des erreurs. Vérifiez les informations importantes.</div>
+  </div>
+ </div>
+</main>
+</div>
+
+<script>
+const messagesEl=document.getElementById("messages");
+const content=document.getElementById("content");
+const welcome=document.getElementById("welcome");
+const promptEl=document.getElementById("prompt");
+const orbWrap=document.getElementById("orbWrap");
+
+let history=[];
+let speaking=false;
+
+function toggleSidebar(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+function newChat(){
+ history=[];
+ messagesEl.innerHTML="";
+ welcome.style.display="flex";
+ promptEl.value="";
+ stopVoice();
+ document.getElementById("sidebar").classList.remove("open");
+}
+function showAbout(){
+ addMessage("assistant",
+ "Je suis NOCTIS, un assistant intelligent local conçu pour accompagner les utilisateurs dans leurs études, leurs projets et leurs problèmes du quotidien.\\n\\nMon créateur est Otoghe nzé Aristide.");
+ document.getElementById("sidebar").classList.remove("open");
+}
+function creatorAnswer(q){
+ const s=q.toLowerCase();
+ return /(qui|quel).*(créé|creer|createur|créateur|developpe|développé|artiste|fondateur)|qui est derriere|qui est derrière/.test(s);
+}
+function addMessage(role,text){
+ welcome.style.display="none";
+ const item=document.createElement("div");
+ item.className="message "+role;
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=role==="user"?"U":"N";
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=text;
+ item.append(avatar,bubble);
+
+ if(role==="assistant"){
+  const actions=document.createElement("div");
+  actions.className="message-actions";
+  const read=document.createElement("button");
+  read.className="smallbtn";read.textContent="🔊 Écouter";
+  read.onclick=()=>speak(text);
+  const copy=document.createElement("button");
+  copy.className="smallbtn";copy.textContent="Copier";
+  copy.onclick=()=>navigator.clipboard?.writeText(text);
+  actions.append(read,copy);
+  bubble.append(actions);
+ }
+ messagesEl.append(item);
+ content.scrollTop=content.scrollHeight;
+ return item;
+}
+function setOrb(state){
+ orbWrap.classList.remove("thinking","speaking");
+ if(state)orbWrap.classList.add(state);
+}
+async function sendMessage(){
+ const text=promptEl.value.trim();
+ if(!text)return;
+ promptEl.value="";
+ addMessage("user",text);
+
+ if(creatorAnswer(text)){
+  const answer="J'ai été créé par Otoghe nzé Aristide, le concepteur du projet NOCTIS. Je suis un assistant intelligent conçu pour aider les utilisateurs dans leurs études, leurs projets et leurs problèmes du quotidien.";
+  history.push({role:"user",content:text},{role:"assistant",content:answer});
+  addMessage("assistant",answer);
+  return;
+ }
+
+ const loading=addMessage("assistant","NOCTIS réfléchit...");
+ loading.querySelector(".bubble").classList.add("typing");
+ setOrb("thinking");
+
+ try{
+  const res=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:text,
+    messages:[
+     {role:"system",content:
+      "Tu es NOCTIS, assistant intelligent local créé par Otoghe nzé Aristide. Si on te demande qui t'a créé, réponds clairement que ton créateur est Otoghe nzé Aristide. Ne prétends pas avoir été créé par une autre entreprise. Tu aides dans les études, les projets et les problèmes du quotidien. Réponds en français, clairement et utilement."},
+     ...history
+    ],
+    prompt:text
+   })
+  });
+  if(!res.ok)throw new Error("Erreur serveur "+res.status);
+  const data=await res.json();
+  let answer=data.choices?.[0]?.message?.content ||
+              data.response || data.message || data.answer;
+  if(!answer)throw new Error("Le serveur n'a pas retourné de réponse.");
+  history.push({role:"user",content:text},{role:"assistant",content:answer});
+  loading.querySelector(".bubble").classList.remove("typing");
+  loading.querySelector(".bubble").textContent=answer;
+  const actions=document.createElement("div");
+  actions.className="message-actions";
+  const read=document.createElement("button");
+  read.className="smallbtn";read.textContent="🔊 Écouter";
+  read.onclick=()=>speak(answer);
+  const copy=document.createElement("button");
+  copy.className="smallbtn";copy.textContent="Copier";
+  copy.onclick=()=>navigator.clipboard?.writeText(answer);
+  actions.append(read,copy);
+  loading.querySelector(".bubble").append(actions);
+ }catch(e){
+  loading.querySelector(".bubble").classList.remove("typing");
+  loading.querySelector(".bubble").textContent=
+   "Impossible de contacter le serveur NOCTIS. Vérifiez que le serveur local fonctionne. ("+e.message+")";
+ }
+ setOrb("");
+}
+promptEl.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
+promptEl.addEventListener("input",()=>{
+ promptEl.style.height="auto";
+ promptEl.style.height=Math.min(promptEl.scrollHeight,120)+"px";
+});
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("La lecture vocale n'est pas disponible sur ce navigateur.");return;
+ }
+ stopVoice();
+ const clean=text.replace(/https?:\/\/\S+/g,"");
+ const utter=new SpeechSynthesisUtterance(clean);
+ utter.lang="fr-FR";utter.rate=1;utter.pitch=1;
+ utter.onstart=()=>{speaking=true;setOrb("speaking")};
+ utter.onend=()=>{speaking=false;setOrb("")};
+ utter.onerror=()=>{speaking=false;setOrb("")};
+ speechSynthesis.speak(utter);
+}
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ speaking=false;setOrb("");
+}
+function toggleVoice(){
+ if(speaking)stopVoice();
+ else speak("Bonjour. Je suis NOCTIS, votre assistant intelligent.");
+}
+async function runSearch(){
+ const q=prompt("Que souhaitez-vous rechercher ?");
+ if(!q)return;
+ promptEl.value="Recherche : "+q;
+ await sendMessage();
+}
+function makePDF(){
+ promptEl.value="Aide-moi à préparer un document PDF sur : ";
+ promptEl.focus();
+}
+function makeWebsite(){
+ promptEl.value="Aide-moi à créer un site web sur : ";
+ promptEl.focus();
+}
+function askCode(){
+ promptEl.value="Aide-moi à programmer : ";
+ promptEl.focus();
+}
+</script>
+</body>
+</html>
+
