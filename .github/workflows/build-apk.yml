@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Installer Java 21
+      - name: Installer Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,14 +27,20 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      - name: Installer le SDK Android
-        uses: android-actions/setup-android@v3
+      - name: Télécharger le SDK Android
+        run: |
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O sdk.zip
+          unzip -q sdk.zip -d "$HOME/android-sdk/cmdline-tools"
+          mv "$HOME/android-sdk/cmdline-tools/cmdline-tools" "$HOME/android-sdk/cmdline-tools/latest"
+          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$HOME/android-sdk/platform-tools" >> "$GITHUB_PATH"
 
       - name: Installer les composants Android
         run: |
-          sdkmanager --install "platform-tools"
-          sdkmanager --install "platforms;android-36"
-          sdkmanager --install "build-tools;36.0.0"
+          yes | sdkmanager --licenses
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Synchroniser Capacitor
         run: npx cap sync android
