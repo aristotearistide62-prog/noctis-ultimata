@@ -1,5 +1,8 @@
 {
   "appId": "com.noctis.app",
   "appName": "NOCTIS",
-  "webDir": "public"
+  "webDir": "public",
+  "server": {
+    "androidScheme": "http"
+  }
 }
