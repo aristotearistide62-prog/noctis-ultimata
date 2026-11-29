@@ -2,13 +2,13 @@ name: Build NOCTIS APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Télécharger NOCTIS
         uses: actions/checkout@v4
@@ -30,20 +30,20 @@ jobs:
       - name: Installer le SDK Android
         uses: android-actions/setup-android@v3
 
-      - name: Accepter les licences Android
-        run: yes | sdkmanager --licenses
-
       - name: Installer les composants Android
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          sdkmanager --install "platform-tools"
+          sdkmanager --install "platforms;android-36"
+          sdkmanager --install "build-tools;36.0.0"
 
       - name: Synchroniser Capacitor
         run: npx cap sync android
 
       - name: Compiler NOCTIS
+        working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
-        working-directory: android
 
       - name: Récupérer l'APK
         uses: actions/upload-artifact@v4
