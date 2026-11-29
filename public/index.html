@@ -358,9 +358,25 @@ const miniOrb=document.getElementById("miniOrb");
 let history=[];
 let speaking=false;
 
-function toggleSidebar(){
- document.getElementById("sidebar").classList.toggle("open");
+function toggleSidebar(force){
+ const sidebar = document.getElementById("sidebar");
+ const open = typeof force === "boolean"
+   ? force
+   : !sidebar.classList.contains("open");
+ sidebar.classList.toggle("open", open);
 }
+
+document.addEventListener("click", function(e){
+ const sidebar = document.getElementById("sidebar");
+ if (!sidebar.classList.contains("open")) return;
+ if (sidebar.contains(e.target)) return;
+ if (e.target.closest(".menu")) return;
+ toggleSidebar(false);
+});
+
+document.addEventListener("keydown", function(e){
+ if (e.key === "Escape") toggleSidebar(false);
+});
 function newChat(){
  history=[];
  messagesEl.innerHTML="";
@@ -444,7 +460,7 @@ async function sendMessage(){
   });
   if(!res.ok)throw new Error("Erreur serveur "+res.status);
   const data=await res.json();
-  const answer=data.choices?.[0]?.message?.content||data.response||data.message||data.answer;
+  const answer=data.choices?.[0]?.message?.content||data.response||data.message||data.answer||data.reply;
   if(!answer)throw new Error("Réponse vide du serveur");
   history.push({role:"user",content:text},{role:"assistant",content:answer});
   bubble.classList.remove("typing");

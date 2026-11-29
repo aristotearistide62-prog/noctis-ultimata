@@ -10,6 +10,12 @@ const PORT = 4000;
 const QWEN_URL = "http://127.0.0.1:8080/v1/chat/completions";
 const SEARCH_URL = "http://127.0.0.1:3000/api/search";
 
+
+app.use((req, res, next) => {
+  console.log("[CONNEXION]", req.method, req.url, "Origin:", req.headers.origin);
+  next();
+});
+
 app.use(express.json({ limit: "10mb" }));
 
 app.use((req, res, next) => {
